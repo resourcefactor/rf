@@ -9,6 +9,10 @@ def boot_session(bootinfo):
 		settings = frappe.get_doc("RF Settings", "RF Settings").as_dict()
 		# don't ship the allowed-users list to every browser session
 		settings.pop("transaction_deletion_users", None)
+		# nor the Files Backup settings (bucket, key id, status)
+		from rf.files_backup.settings import strip_from_boot
+
+		strip_from_boot(settings)
 		bootinfo.rf_settings = settings
 		bootinfo.rf_can_delete_company_transactions = can_delete_company_transactions()
 

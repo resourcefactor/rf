@@ -17,6 +17,9 @@ class RFSettings(Document):
 		return self
 
 	def validate(self):
+		from rf.files_backup.settings import validate as validate_files_backup
+
+		validate_files_backup(self)
 		if not self.environment:
 			# Bar Text and Bar Color are hidden without an environment; don't keep values the user
 			# can no longer see, or they'd silently come back when an environment is picked again.

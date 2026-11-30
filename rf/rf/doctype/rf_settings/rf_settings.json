@@ -1,235 +1,505 @@
 {
-	"actions": [],
-	"allow_rename": 1,
-	"creation": "2024-11-27 10:00:00.000000",
-	"doctype": "DocType",
-	"engine": "InnoDB",
-	"field_order": [
-		"general_settings_tab",
-		"general_settings_section",
-		"hide_help_menu",
-		"whitelabel_app_name",
-		"column_break_gen_1",
-		"disable_new_update_popup",
-		"environment_section",
-		"environment",
-		"environment_label",
-		"column_break_env_1",
-		"environment_color",
-		"data_import_section",
-		"allow_import_for_all_doctypes",
-		"logo_settings_tab",
-		"logo_setting_section",
-		"navbar_logo",
-		"navbar_logo_description",
-		"column_break_logo_1",
-		"login_page_logo",
-		"login_logo_description",
-		"section_break_logo_2",
-		"splash_page_logo",
-		"splash_logo_description",
-		"column_break_logo_3",
-		"favicon",
-		"favicon_description",
-		"accounts_settings_tab",
-		"accounts_settings_section",
-		"bypass_currency_validation",
-		"transaction_deletion_section",
-		"transaction_deletion_users"
-	],
-	"fields": [
-		{
-			"fieldname": "general_settings_tab",
-			"fieldtype": "Tab Break",
-			"label": "General Settings"
-		},
-		{
-			"fieldname": "general_settings_section",
-			"fieldtype": "Section Break",
-			"label": "UI Settings"
-		},
-		{
-			"default": "0",
-			"description": "Hides Frappe Support, About, documentation and video links for all users; System Managers keep System Health. Re-applied after every migrate.",
-			"fieldname": "hide_help_menu",
-			"fieldtype": "Check",
-			"label": "Hide Help Menu"
-		},
-		{
-			"fieldname": "column_break_gen_1",
-			"fieldtype": "Column Break"
-		},
-		{
-			"default": "0",
-			"fieldname": "disable_new_update_popup",
-			"fieldtype": "Check",
-			"label": "Disable System Update Notification"
-		},
-		{
-			"fieldname": "environment_section",
-			"fieldtype": "Section Break",
-			"label": "Environment"
-		},
-		{
-			"description": "Leave empty on production: no bar is shown. Any other choice shows a coloured bar across the top of the desk for every user. Saved in this site's site_config.json, not the database, so restoring another site's backup here does not change it.",
-			"fieldname": "environment",
-			"fieldtype": "Select",
-			"label": "Environment",
-			"options": "\nStaging\nUAT\nDevelopment"
-		},
-		{
-			"depends_on": "environment",
-			"description": "Leave empty to show the environment name, e.g. STAGING.",
-			"fieldname": "environment_label",
-			"fieldtype": "Data",
-			"label": "Bar Text"
-		},
-		{
-			"fieldname": "column_break_env_1",
-			"fieldtype": "Column Break"
-		},
-		{
-			"depends_on": "environment",
-			"description": "Leave empty for the default: amber for Staging, violet for UAT, blue for Development. Text turns black or white to stay readable.",
-			"fieldname": "environment_color",
-			"fieldtype": "Color",
-			"label": "Bar Color"
-		},
-		{
-			"fieldname": "logo_settings_tab",
-			"fieldtype": "Tab Break",
-			"label": "Logo Settings"
-		},
-		{
-			"fieldname": "logo_setting_section",
-			"fieldtype": "Section Break",
-			"label": "Logo Configuration"
-		},
-		{
-			"fieldname": "navbar_logo",
-			"fieldtype": "Attach Image",
-			"label": "Navbar Logo"
-		},
-		{
-			"fieldname": "navbar_logo_description",
-			"fieldtype": "HTML",
-			"label": "Navbar Logo Info",
-			"options": "<p style='color: #888; font-size: 12px;'><b>Best fit:</b> 200px × 30-40px | <b>Formats:</b> PNG, SVG (recommended), JPG</p>"
-		},
-		{
-			"fieldname": "column_break_logo_1",
-			"fieldtype": "Column Break"
-		},
-		{
-			"fieldname": "login_page_logo",
-			"fieldtype": "Attach Image",
-			"label": "Login Page Logo"
-		},
-		{
-			"fieldname": "login_logo_description",
-			"fieldtype": "HTML",
-			"label": "Login Logo Info",
-			"options": "<p style='color: #888; font-size: 12px;'><b>Best fit:</b> 400px × 100px | <b>Formats:</b> PNG, SVG (recommended), JPG</p>"
-		},
-		{
-			"fieldname": "section_break_logo_2",
-			"fieldtype": "Section Break"
-		},
-		{
-			"fieldname": "splash_page_logo",
-			"fieldtype": "Attach Image",
-			"label": "Splash Page Logo"
-		},
-		{
-			"fieldname": "splash_logo_description",
-			"fieldtype": "HTML",
-			"label": "Splash Logo Info",
-			"options": "<p style='color: #888; font-size: 12px;'><b>Best fit:</b> 512px × 512px (square) | <b>Formats:</b> PNG, SVG (recommended)</p>"
-		},
-		{
-			"fieldname": "column_break_logo_3",
-			"fieldtype": "Column Break"
-		},
-		{
-			"fieldname": "favicon",
-			"fieldtype": "Attach Image",
-			"label": "Favicon"
-		},
-		{
-			"fieldname": "favicon_description",
-			"fieldtype": "HTML",
-			"label": "Favicon Info",
-			"options": "<p style='color: #888; font-size: 12px;'><b>Best fit:</b> 32×32px or 192×192px | <b>Formats:</b> ICO, PNG</p>"
-		},
-		{
-			"description": "Application name shown in the desk and emails. Leave empty to keep the site's own name (vendor defaults such as Frappe or ERPNext become ERP).",
-			"fieldname": "whitelabel_app_name",
-			"fieldtype": "Data",
-			"label": "App Name"
-		},
-		{
-			"fieldname": "accounts_settings_tab",
-			"fieldtype": "Tab Break",
-			"label": "Accounts Settings"
-		},
-		{
-			"fieldname": "accounts_settings_section",
-			"fieldtype": "Section Break",
-			"label": "Currency Validation"
-		},
-		{
-			"default": "0",
-			"description": "When checked, the core ERPNext currency validation on Accounts Controller transactions (e.g. Sales/Purchase Invoice) and GL Entry is skipped.",
-			"fieldname": "bypass_currency_validation",
-			"fieldtype": "Check",
-			"label": "Bypass Currency Validation"
-		},
-		{
-			"fieldname": "transaction_deletion_section",
-			"fieldtype": "Section Break",
-			"label": "Delete Company Transactions"
-		},
-		{
-			"description": "Only Administrator and the users listed here can see and use \"Delete Transactions\" on Company. Leave empty to restrict it to Administrator only.",
-			"fieldname": "transaction_deletion_users",
-			"fieldtype": "Table",
-			"label": "Users Allowed to Delete Transactions",
-			"options": "RF Transaction Deletion User"
-		},
-		{
-			"fieldname": "data_import_section",
-			"fieldtype": "Section Break",
-			"label": "Data Import"
-		},
-		{
-			"default": "0",
-			"description": "When checked, Data Import can be used for any DocType the user has import permission on, including core DocTypes that Frappe blocks (e.g. Property Setter) and DocTypes without \"Allow Import\" ticked. Leave unchecked for standard Frappe behaviour.",
-			"fieldname": "allow_import_for_all_doctypes",
-			"fieldtype": "Check",
-			"label": "Allow Import for All DocTypes"
-		}
-	],
-	"issingle": 1,
-	"links": [],
-	"modified": "2026-11-18 13:00:00.000000",
-	"modified_by": "Administrator",
-	"module": "Rf",
-	"name": "RF Settings",
-	"owner": "Administrator",
-	"permissions": [
-		{
-			"create": 1,
-			"delete": 1,
-			"email": 1,
-			"print": 1,
-			"read": 1,
-			"role": "System Manager",
-			"share": 1,
-			"write": 1
-		}
-	],
-	"sort_field": "modified",
-	"sort_order": "DESC",
-	"states": [],
-	"track_changes": 1
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2024-11-27 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "general_settings_tab",
+  "general_settings_section",
+  "hide_help_menu",
+  "whitelabel_app_name",
+  "column_break_gen_1",
+  "disable_new_update_popup",
+  "environment_section",
+  "environment",
+  "environment_label",
+  "column_break_env_1",
+  "environment_color",
+  "data_import_section",
+  "allow_import_for_all_doctypes",
+  "logo_settings_tab",
+  "logo_setting_section",
+  "navbar_logo",
+  "navbar_logo_description",
+  "column_break_logo_1",
+  "login_page_logo",
+  "login_logo_description",
+  "section_break_logo_2",
+  "splash_page_logo",
+  "splash_logo_description",
+  "column_break_logo_3",
+  "favicon",
+  "favicon_description",
+  "accounts_settings_tab",
+  "accounts_settings_section",
+  "bypass_currency_validation",
+  "transaction_deletion_section",
+  "transaction_deletion_users",
+  "files_backup_tab",
+  "fb_enabled",
+  "fb_storage_section",
+  "fb_provider",
+  "fb_endpoint_url",
+  "fb_access_key_id",
+  "fb_secret_access_key",
+  "fb_column_break_storage",
+  "fb_bucket",
+  "fb_folder_prefix",
+  "fb_keep_deleted_days",
+  "fb_bucket_ready",
+  "fb_what_section",
+  "fb_public",
+  "fb_private",
+  "fb_run_hour",
+  "fb_max_hours",
+  "fb_column_break_what",
+  "fb_transfers",
+  "fb_bandwidth_limit",
+  "fb_max_delete",
+  "fb_rclone_path",
+  "fb_notify_email",
+  "fb_encryption_section",
+  "fb_encrypt",
+  "fb_crypt_password",
+  "fb_crypt_salt",
+  "fb_last_run_section",
+  "fb_last_status",
+  "fb_last_start",
+  "fb_last_end",
+  "fb_last_success",
+  "fb_column_break_last",
+  "fb_last_uploaded",
+  "fb_last_deleted",
+  "fb_last_bytes",
+  "fb_last_error"
+ ],
+ "fields": [
+  {
+   "fieldname": "general_settings_tab",
+   "fieldtype": "Tab Break",
+   "label": "General Settings"
+  },
+  {
+   "fieldname": "general_settings_section",
+   "fieldtype": "Section Break",
+   "label": "UI Settings"
+  },
+  {
+   "default": "0",
+   "description": "Hides Frappe Support, About, documentation and video links for all users; System Managers keep System Health. Re-applied after every migrate.",
+   "fieldname": "hide_help_menu",
+   "fieldtype": "Check",
+   "label": "Hide Help Menu"
+  },
+  {
+   "fieldname": "column_break_gen_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "disable_new_update_popup",
+   "fieldtype": "Check",
+   "label": "Disable System Update Notification"
+  },
+  {
+   "fieldname": "environment_section",
+   "fieldtype": "Section Break",
+   "label": "Environment"
+  },
+  {
+   "description": "Leave empty on production: no bar is shown. Any other choice shows a coloured bar across the top of the desk for every user. Saved in this site's site_config.json, not the database, so restoring another site's backup here does not change it.",
+   "fieldname": "environment",
+   "fieldtype": "Select",
+   "label": "Environment",
+   "options": "\nStaging\nUAT\nDevelopment"
+  },
+  {
+   "depends_on": "environment",
+   "description": "Leave empty to show the environment name, e.g. STAGING.",
+   "fieldname": "environment_label",
+   "fieldtype": "Data",
+   "label": "Bar Text"
+  },
+  {
+   "fieldname": "column_break_env_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "environment",
+   "description": "Leave empty for the default: amber for Staging, violet for UAT, blue for Development. Text turns black or white to stay readable.",
+   "fieldname": "environment_color",
+   "fieldtype": "Color",
+   "label": "Bar Color"
+  },
+  {
+   "fieldname": "logo_settings_tab",
+   "fieldtype": "Tab Break",
+   "label": "Logo Settings"
+  },
+  {
+   "fieldname": "logo_setting_section",
+   "fieldtype": "Section Break",
+   "label": "Logo Configuration"
+  },
+  {
+   "fieldname": "navbar_logo",
+   "fieldtype": "Attach Image",
+   "label": "Navbar Logo"
+  },
+  {
+   "fieldname": "navbar_logo_description",
+   "fieldtype": "HTML",
+   "label": "Navbar Logo Info",
+   "options": "<p style='color: #888; font-size: 12px;'><b>Best fit:</b> 200px × 30-40px | <b>Formats:</b> PNG, SVG (recommended), JPG</p>"
+  },
+  {
+   "fieldname": "column_break_logo_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "login_page_logo",
+   "fieldtype": "Attach Image",
+   "label": "Login Page Logo"
+  },
+  {
+   "fieldname": "login_logo_description",
+   "fieldtype": "HTML",
+   "label": "Login Logo Info",
+   "options": "<p style='color: #888; font-size: 12px;'><b>Best fit:</b> 400px × 100px | <b>Formats:</b> PNG, SVG (recommended), JPG</p>"
+  },
+  {
+   "fieldname": "section_break_logo_2",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "splash_page_logo",
+   "fieldtype": "Attach Image",
+   "label": "Splash Page Logo"
+  },
+  {
+   "fieldname": "splash_logo_description",
+   "fieldtype": "HTML",
+   "label": "Splash Logo Info",
+   "options": "<p style='color: #888; font-size: 12px;'><b>Best fit:</b> 512px × 512px (square) | <b>Formats:</b> PNG, SVG (recommended)</p>"
+  },
+  {
+   "fieldname": "column_break_logo_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "favicon",
+   "fieldtype": "Attach Image",
+   "label": "Favicon"
+  },
+  {
+   "fieldname": "favicon_description",
+   "fieldtype": "HTML",
+   "label": "Favicon Info",
+   "options": "<p style='color: #888; font-size: 12px;'><b>Best fit:</b> 32×32px or 192×192px | <b>Formats:</b> ICO, PNG</p>"
+  },
+  {
+   "description": "Application name shown in the desk and emails. Leave empty to keep the site's own name (vendor defaults such as Frappe or ERPNext become ERP).",
+   "fieldname": "whitelabel_app_name",
+   "fieldtype": "Data",
+   "label": "App Name"
+  },
+  {
+   "fieldname": "accounts_settings_tab",
+   "fieldtype": "Tab Break",
+   "label": "Accounts Settings"
+  },
+  {
+   "fieldname": "accounts_settings_section",
+   "fieldtype": "Section Break",
+   "label": "Currency Validation"
+  },
+  {
+   "default": "0",
+   "description": "When checked, the core ERPNext currency validation on Accounts Controller transactions (e.g. Sales/Purchase Invoice) and GL Entry is skipped.",
+   "fieldname": "bypass_currency_validation",
+   "fieldtype": "Check",
+   "label": "Bypass Currency Validation"
+  },
+  {
+   "fieldname": "transaction_deletion_section",
+   "fieldtype": "Section Break",
+   "label": "Delete Company Transactions"
+  },
+  {
+   "description": "Only Administrator and the users listed here can see and use \"Delete Transactions\" on Company. Leave empty to restrict it to Administrator only.",
+   "fieldname": "transaction_deletion_users",
+   "fieldtype": "Table",
+   "label": "Users Allowed to Delete Transactions",
+   "options": "RF Transaction Deletion User"
+  },
+  {
+   "fieldname": "data_import_section",
+   "fieldtype": "Section Break",
+   "label": "Data Import"
+  },
+  {
+   "default": "0",
+   "description": "When checked, Data Import can be used for any DocType the user has import permission on, including core DocTypes that Frappe blocks (e.g. Property Setter) and DocTypes without \"Allow Import\" ticked. Leave unchecked for standard Frappe behaviour.",
+   "fieldname": "allow_import_for_all_doctypes",
+   "fieldtype": "Check",
+   "label": "Allow Import for All DocTypes"
+  },
+  {
+   "fieldname": "files_backup_tab",
+   "fieldtype": "Tab Break",
+   "label": "Files Backup"
+  },
+  {
+   "default": "0",
+   "description": "Daily incremental copy of public and private files to S3 (iDrive e2), one bucket per client. Use with S3 Backup Settings for the database only (Backup Files unticked). Needs Create / Check Bucket first (Files Backup menu above).",
+   "fieldname": "fb_enabled",
+   "fieldtype": "Check",
+   "label": "Enable Files Backup"
+  },
+  {
+   "fieldname": "fb_storage_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "IDrive",
+   "description": "rclone S3 provider name, e.g. IDrive, AWS, Wasabi, Other",
+   "fieldname": "fb_provider",
+   "fieldtype": "Data",
+   "label": "Provider",
+   "mandatory_depends_on": "fb_enabled"
+  },
+  {
+   "description": "Host name, e.g. r3x0.ca.idrivee2-49.com",
+   "fieldname": "fb_endpoint_url",
+   "fieldtype": "Data",
+   "label": "Endpoint",
+   "mandatory_depends_on": "fb_enabled"
+  },
+  {
+   "fieldname": "fb_access_key_id",
+   "fieldtype": "Data",
+   "label": "Access Key ID",
+   "mandatory_depends_on": "fb_enabled"
+  },
+  {
+   "fieldname": "fb_secret_access_key",
+   "fieldtype": "Password",
+   "label": "Secret Access Key",
+   "mandatory_depends_on": "fb_enabled"
+  },
+  {
+   "fieldname": "fb_column_break_storage",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "One bucket per client, used only for files. Never the database backup bucket.",
+   "fieldname": "fb_bucket",
+   "fieldtype": "Data",
+   "label": "Bucket",
+   "mandatory_depends_on": "fb_enabled"
+  },
+  {
+   "description": "Optional folder inside the bucket. Files go to &lt;prefix&gt;/public and &lt;prefix&gt;/private.",
+   "fieldname": "fb_folder_prefix",
+   "fieldtype": "Data",
+   "label": "Folder Prefix"
+  },
+  {
+   "default": "90",
+   "description": "Current files are kept forever. Copies of files that were deleted or replaced on the site are kept this many days.",
+   "fieldname": "fb_keep_deleted_days",
+   "fieldtype": "Int",
+   "label": "Keep Deleted / Old Versions (days)",
+   "mandatory_depends_on": "fb_enabled",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "description": "Set by Files Backup > Create / Check Bucket (versioning on, lifecycle rules set, location marked).",
+   "fieldname": "fb_bucket_ready",
+   "fieldtype": "Check",
+   "label": "Bucket Checked",
+   "read_only": 1
+  },
+  {
+   "fieldname": "fb_what_section",
+   "fieldtype": "Section Break",
+   "label": "What and When"
+  },
+  {
+   "default": "1",
+   "fieldname": "fb_public",
+   "fieldtype": "Check",
+   "label": "Public Files"
+  },
+  {
+   "default": "1",
+   "fieldname": "fb_private",
+   "fieldtype": "Check",
+   "label": "Private Files"
+  },
+  {
+   "default": "2",
+   "description": "0-23, in the site's time zone. If another site on this bench is still running, it tries again the next hour.",
+   "fieldname": "fb_run_hour",
+   "fieldtype": "Int",
+   "label": "Run at Hour",
+   "non_negative": 1
+  },
+  {
+   "default": "5",
+   "description": "A scheduled run stops starting new uploads after this many hours and continues the next day. Use the bench command for the first large upload.",
+   "fieldname": "fb_max_hours",
+   "fieldtype": "Float",
+   "label": "Max Hours per Run",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "fb_column_break_what",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "16",
+   "fieldname": "fb_transfers",
+   "fieldtype": "Int",
+   "label": "Parallel Uploads",
+   "non_negative": 1
+  },
+  {
+   "description": "Optional rclone --bwlimit, e.g. 20M or \"08:00,10M 20:00,off\"",
+   "fieldname": "fb_bandwidth_limit",
+   "fieldtype": "Data",
+   "label": "Bandwidth Limit"
+  },
+  {
+   "default": "1000",
+   "description": "If a run would delete more files than this from the bucket, it stops deleting and is marked Failed.",
+   "fieldname": "fb_max_delete",
+   "fieldtype": "Int",
+   "label": "Max Deletions per Run",
+   "non_negative": 1
+  },
+  {
+   "description": "Leave empty to look in PATH, ~/bin, /usr/local/bin and /usr/bin",
+   "fieldname": "fb_rclone_path",
+   "fieldtype": "Data",
+   "label": "rclone Path"
+  },
+  {
+   "description": "Gets an email when a run fails (only where the site can send email)",
+   "fieldname": "fb_notify_email",
+   "fieldtype": "Data",
+   "label": "Notify Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "fb_encryption_section",
+   "fieldtype": "Section Break",
+   "label": "Encryption"
+  },
+  {
+   "default": "0",
+   "description": "rclone crypt: file names and contents are encrypted before upload. Cannot be changed after the first successful run.",
+   "fieldname": "fb_encrypt",
+   "fieldtype": "Check",
+   "label": "Encrypt Files"
+  },
+  {
+   "depends_on": "fb_encrypt",
+   "description": "Save in Vault. Without it the files cannot be restored.",
+   "fieldname": "fb_crypt_password",
+   "fieldtype": "Password",
+   "label": "Encryption Password",
+   "mandatory_depends_on": "fb_encrypt"
+  },
+  {
+   "depends_on": "fb_encrypt",
+   "description": "rclone password2. Save in Vault together with the password.",
+   "fieldname": "fb_crypt_salt",
+   "fieldtype": "Password",
+   "label": "Encryption Salt"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "fb_last_run_section",
+   "fieldtype": "Section Break",
+   "label": "Last Run"
+  },
+  {
+   "fieldname": "fb_last_status",
+   "fieldtype": "Data",
+   "label": "Status",
+   "read_only": 1
+  },
+  {
+   "fieldname": "fb_last_start",
+   "fieldtype": "Datetime",
+   "label": "Started",
+   "read_only": 1
+  },
+  {
+   "fieldname": "fb_last_end",
+   "fieldtype": "Datetime",
+   "label": "Finished",
+   "read_only": 1
+  },
+  {
+   "fieldname": "fb_last_success",
+   "fieldtype": "Datetime",
+   "label": "Last Successful Run",
+   "read_only": 1
+  },
+  {
+   "fieldname": "fb_column_break_last",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "fb_last_uploaded",
+   "fieldtype": "Int",
+   "label": "Files Uploaded",
+   "read_only": 1
+  },
+  {
+   "fieldname": "fb_last_deleted",
+   "fieldtype": "Int",
+   "label": "Files Deleted in Bucket",
+   "read_only": 1
+  },
+  {
+   "fieldname": "fb_last_bytes",
+   "fieldtype": "Data",
+   "label": "Data Uploaded",
+   "read_only": 1
+  },
+  {
+   "fieldname": "fb_last_error",
+   "fieldtype": "Small Text",
+   "label": "Last Error",
+   "read_only": 1
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-11-30 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Rf",
+ "name": "RF Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
 }
