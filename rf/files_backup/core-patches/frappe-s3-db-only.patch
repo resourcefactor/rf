@@ -1,0 +1,11 @@
+diff --git a/frappe/integrations/doctype/s3_backup_settings/s3_backup_settings.py b/frappe/integrations/doctype/s3_backup_settings/s3_backup_settings.py
+index 0e0fbd6c35..b10944a2e0 100755
+--- a/frappe/integrations/doctype/s3_backup_settings/s3_backup_settings.py
++++ b/frappe/integrations/doctype/s3_backup_settings/s3_backup_settings.py
+@@ -150,5 +150,5 @@ def backup_to_s3():
+ 	if frappe.flags.create_new_backup:
+ 		backup = new_backup(
+-			ignore_files=False,
++			ignore_files=not backup_files,
+ 			backup_path_db=None,
+ 			backup_path_files=None,

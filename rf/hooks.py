@@ -193,6 +193,14 @@ doc_events = {
 # 	],
 # }
 
+# Files Backup (Whitelabel Setting > Files Backup tab): checks every hour whether today's run is due
+# and queues it as its own long job. See rf/files_backup/README.md.
+scheduler_events = {
+	"hourly_long": [
+		"rf.files_backup.run_if_due",
+	],
+}
+
 # Testing
 # -------
 

@@ -41,6 +41,10 @@ def boot_session(bootinfo):
 		setting = frappe.get_doc("Whitelabel Setting", "Whitelabel Setting")
 		# don't ship the allowed-users list to every browser session
 		setting.set("transaction_deletion_users", [])
+		# nor the Files Backup settings (bucket, key id, status)
+		from rf.files_backup.settings import strip_from_boot
+
+		strip_from_boot(setting)
 		bootinfo.whitelabel_setting = setting
 		bootinfo.rf_can_delete_company_transactions = can_delete_company_transactions()
 

@@ -9,6 +9,9 @@ from frappe.installer import update_site_config
 
 class WhitelabelSetting(Document):
 	def validate(self):
+		from rf.files_backup.settings import validate as validate_files_backup
+
+		validate_files_backup(self)
 		system_settings_doc = frappe.get_doc("System Settings","System Settings")
 		navbar_settings_doc = frappe.get_doc("Navbar Settings","Navbar Settings")
 		website_doc = frappe.get_doc("Website Settings","Website Settings")
