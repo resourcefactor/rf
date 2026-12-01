@@ -40,8 +40,10 @@ The settings are the **Files Backup** tab of **Whitelabel Setting** (version-15)
 4. First large upload from the shell, outside the background workers:
    `bench --site <site> rf-files-backup` (add `--dry-run` to preview).
 5. Tick **Enable Files Backup** and set **Run at Hour**. After that the scheduler runs it daily.
-6. In S3 Backup Settings, untick **Backup Files** (needs the core edit in `core-patches/` so Frappe
-   really skips the file archives).
+6. In S3 Backup Settings, untick **Backup Files**. Frappe on its own still builds the file archives
+   in that case; rf's `before_job` hook (`rf/overrides/s3_backup.py`) makes the S3 job build the
+   database and config backup only. It works on sites that have rf installed (after a clear-cache or
+   migrate, so the hook is loaded), with no change to Frappe itself.
 
 ## Running and monitoring
 
