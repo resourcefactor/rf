@@ -210,7 +210,10 @@ scheduler_events = {
 # ------------------------------
 #
 override_whitelisted_methods = {
-	"frappe.utils.change_log.show_update_popup": "rf.api.ignore_update_popup"
+	"frappe.utils.change_log.show_update_popup": "rf.api.ignore_update_popup",
+	# "Take Backup Now" in S3 Backup Settings: database only when "Backup Files" is unticked
+	"frappe.integrations.doctype.s3_backup_settings.s3_backup_settings.take_backups_s3": "rf.overrides.s3_backup.take_backups_s3",
+	"offsite_backups.offsite_backups.doctype.s3_backup_settings.s3_backup_settings.take_backups_s3": "rf.overrides.s3_backup.take_backups_s3",
 }
 #
 # each overriding function accepts a `data` argument;
@@ -237,6 +240,8 @@ override_whitelisted_methods = {
 # Job Events
 # ----------
 # before_job = ["rf.utils.before_job"]
+# S3 backup: with "Backup Files" unticked, build no file archives (files go to rf.files_backup)
+before_job = ["rf.overrides.s3_backup.before_job"]
 # after_job = ["rf.utils.after_job"]
 
 # User Data Protection
