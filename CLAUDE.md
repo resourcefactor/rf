@@ -114,8 +114,8 @@ whitelabeling flow section above for how this gates which login popups a user se
 
 - `rf/api.py` — nearly all server-side whitelisted logic and hook targets for this app; start here.
 - `rf/hooks.py` — all Frappe hook wiring; the source of truth for what runs when.
-- `rf/rf/doctype/` — app-specific DocTypes (`Whitelabel Setting` singleton, `Note Restrict Company`
-  child table).
+- `rf/rf/doctype/` — app-specific DocTypes (`Whitelabel Setting` singleton, which also holds the
+  Files Backup tab, and the `Note Restrict Company` child table).
 - `rf/rf/page/` — custom Desk pages (`User Permission Manager`).
 - `rf/custom/` — Frappe "customize form" fixtures applied to core doctypes (e.g. `note.json` adds the
   `restrict_to_companies` field to `Note`).
@@ -125,6 +125,8 @@ whitelabeling flow section above for how this gates which login popups a user se
 - `rf/public/js/whitelabel_web.js` — public website branding application (`web_include_js`).
 - `rf/templates/` — Jinja page templates for the public site.
 - `rf/config/desktop.py`, `rf/config/docs.py` — standard Frappe app config stubs.
+- `rf/files_backup/` — per-site incremental files backup (see below).
+- `rf/overrides/` — fixes to core behaviour wired from `hooks.py` (`data_import.py`, `s3_backup.py`).
 
 ## Working conventions specific to this repo
 
@@ -137,3 +139,62 @@ whitelabeling flow section above for how this gates which login popups a user se
   endpoints (e.g. `get_login_logo_url`) additionally need `allow_guest=True`.
 - When adding admin-editable branding options, add fields to the `Whitelabel Setting` singleton rather
   than introducing a new settings doctype.
+
+## Files Backup and the S3 database-only override
+
+- `rf/files_backup/` backs up each site's public and private files to its own bucket with rclone
+  (incremental, optional encryption, old versions kept N days). Settings are a "Files Backup" tab in
+  `Whitelabel Setting` on version-15 and in `RF Settings` on version-16; shared code picks the doctype
+  with `rf.files_backup.settings_doctype()`. Setup, restore and operations: `rf/files_backup/README.md`.
+- `rf/overrides/s3_backup.py` makes Frappe's S3 backup build no file archives when "Backup Files" is
+  unticked (files go through Files Backup instead). Wired in `hooks.py` with `before_job` (scheduled and
+  queued S3 jobs) and `override_whitelisted_methods` (the "Take Backup Now" button).
+- `rf/files_backup/` and `rf/overrides/s3_backup.py` are identical on version-15 and version-16. Change
+  them on both branches together.
+
+## Rules for every change
+
+### Commits, PRs and comments
+- No AI co-author trailer (`Co-Authored-By:` naming an AI tool), no "Generated with ..." footer, and no
+  mention of the AI tool or its vendor in commit messages, PR descriptions or code comments.
+- A change that applies to both Frappe versions is committed to `version-15` and `version-16`, with the
+  same message.
+
+### rf code is bench-wide, the schema is per site
+- After a pull, every site on the bench runs the new rf code, but only migrated sites have the new
+  fields and doctypes. Guard code that uses new fields: server side `doc.meta.has_field("<field>")`
+  (see `validate()` in `rf/files_backup/settings.py`), form JS `if (!frm.fields_dict.<field>) return;`.
+- Hooks are cached per site in Redis. After deploying a `hooks.py` change, run
+  `bench --site <site> clear-cache` on each site and reload the web and background workers, or the old
+  hooks keep running.
+- Keep settings and secrets out of the browser: anything added to the settings doctype that is sent in
+  `boot_session` must be stripped (see `strip_from_boot()`).
+
+### Override Frappe/ERPNext from rf, don't edit core
+- Core edits are lost on every `bench update`. Put the fix in `rf/overrides/` and wire it with a hook
+  (`override_whitelisted_methods`, `override_doctype_class`, `doc_events`, `before_job`, ...).
+- Cover every way the code runs. A form button calls its method with `frappe.call` inside the web
+  request, not as a background job, so `before_job` never sees it: route it with
+  `override_whitelisted_methods`. Scheduled jobs reach `before_job` as
+  `run_scheduled_job(job_type="<module>.<function>")`, so check `kwargs["job_type"]` as well as `method`.
+- An overriding whitelisted method keeps the original's permission check or a stricter one
+  (`frappe.only_for(...)`).
+- Monkey-patches: patch only for the duration of the call and restore afterwards, make the patch
+  idempotent (a marker attribute), patch the name the caller looks up at call time (a function imported
+  inside the caller is looked up on its source module), and do nothing if the target has gone, so a
+  Frappe update falls back to Frappe's own behaviour.
+- Module paths differ between versions (S3 Backup Settings: v15
+  `frappe.integrations.doctype.s3_backup_settings...`, v16
+  `offsite_backups.offsite_backups.doctype.s3_backup_settings...`). Shared code handles both.
+
+### Testing
+- Test on a local bench15/bench16 site before production.
+- Measure the effect, not the call (for example, count the tar files written, not the uploads), and run
+  a control with the fix turned off that shows the bug.
+
+### Deploying to production
+- Reload without downtime: TERM the gunicorn workers in small batches (not the master; it is started
+  with `--preload`, does not import rf, and HUPing it has crashed it before), then TERM the rq workers
+  (supervisor restarts them). Check that every site returns 200 afterwards.
+- Sites that need new fields: `bench --site <site> migrate`, one site at a time. Never assume a default
+  site.
