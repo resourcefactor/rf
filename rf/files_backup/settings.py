@@ -39,6 +39,9 @@ def set_defaults(doc):
 
 def validate(doc):
 	"""Called from the settings DocType's validate()."""
+	if not doc.meta.has_field("fb_enabled"):
+		# rf code is shared by the bench: a site that has not been migrated since the tab was added
+		return
 	set_defaults(doc)
 	for field in (
 		"fb_provider",
