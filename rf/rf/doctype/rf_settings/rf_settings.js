@@ -9,6 +9,8 @@ frappe.ui.form.on('RF Settings', {
 
 // Files Backup tab: the same buttons exist in Whitelabel Setting on version-15.
 function rf_files_backup_buttons(frm) {
+	// site not migrated since the Files Backup tab was added
+	if (!frm.fields_dict.fb_enabled) return;
 	const group = __("Files Backup");
 	const call = (method, after) =>
 		frm
